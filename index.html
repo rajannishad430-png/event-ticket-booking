@@ -789,12 +789,13 @@
 
     <script>
         // ---- AUTH ----
-        const users = [{
+        let users = JSON.parse(localStorage.getItem("users")) || [{
             name: "Demo User",
             email: "demo@nightfall.com",
             password: "demo123"
         }];
-        let currentUser = null;
+
+        let currentUser = JSON.parse(localStorage.getItem("currentUser")) || null;
 
         document.getElementById('tabLogin').onclick = () => switchAuthTab('login');
         document.getElementById('tabSignup').onclick = () => switchAuthTab('signup');
@@ -863,6 +864,7 @@
                 password
             };
             users.push(newUser);
+            localStorage.setItem("users", JSON.stringify(users));
             msg.textContent = 'Account created! Logging you in...';
             msg.classList.add('ok');
             setTimeout(() => logIn(newUser), 500);
@@ -870,18 +872,30 @@
 
         function logIn(user) {
             currentUser = user;
+
+            localStorage.setItem("currentUser", JSON.stringify(user));
+
             document.getElementById('authScreen').style.display = 'none';
             document.getElementById('appWrap').style.display = 'block';
+
             document.getElementById('loginForm').reset();
             document.getElementById('signupForm').reset();
-            showToast(`Welcome, ${user.name.split(' ')[0]}!`);
+
+            bookings = JSON.parse(localStorage.getItem(user.email + "_bookings")) || [];
+
+            showToast(`Welcome, ${user.name.split(" ")[0]}!`);
         }
 
         document.getElementById('logoutBtn').onclick = () => {
+
+            localStorage.removeItem("currentUser");
+
             currentUser = null;
             bookings = [];
+
             document.getElementById('appWrap').style.display = 'none';
             document.getElementById('authScreen').style.display = 'flex';
+
             switchAuthTab('login');
         };
 
@@ -1075,6 +1089,10 @@
                 total: unit * qty,
                 status: 'Confirmed'
             });
+            localStorage.setItem(
+                currentUser.email + "_bookings",
+                JSON.stringify(bookings)
+            );
             document.getElementById('overlay').classList.remove('show');
             showToast(`Booked! ${qty} × ${currentEvent.title}`);
             renderBookings();
@@ -1116,6 +1134,9 @@
         });
 
         render();
+        if (currentUser) {
+            logIn(currentUser);
+        }
     </script>
 </body>
 
