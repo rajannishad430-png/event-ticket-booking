@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome — Event Ticketing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+         :root {
+            --ink: #1B1830;
+            --violet: #4B4468;
+            --coral: #FF5470;
+            --amber: #FFC857;
+            --paper: #F7F3E9;
+            --line: rgba(27, 24, 48, 0.15);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        a {
+            color: inherit;
+        }
+        
+         ::selection {
+            background: var(--amber);
+        }
+        /* NAV */
+        
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: var(--ink);
+            color: var(--paper);
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 4px solid var(--coral);
+        }
+        
+        .logo {
+            font-family: 'Anton', sans-serif;
+            font-size: 26px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        .logo span {
+            color: var(--amber);
+        }
+        
+        nav {
+            display: flex;
+            gap: 4px;
+        }
+        
+        nav button {
+            background: none;
+            border: none;
+            color: var(--paper);
+            font-family: 'Inter';
+            font-weight: 600;
+            font-size: 14px;
+            padding: 10px 16px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: .2s;
+        }
+        
+        nav button:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        nav button.active {
+            background: var(--coral);
+            color: var(--ink);
+        }
+        
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 32px 20px 80px;
+        }
+        /* HERO */
+        
+        .hero {
+            padding: 56px 28px;
+            background: var(--ink);
+            color: var(--paper);
+            border-radius: 18px;
+            margin-bottom: 36px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(115deg, rgba(255, 84, 112, 0.12) 0 2px, transparent 2px 40px);
+        }
+        
+        .hero h1 {
+            font-family: 'Anton', sans-serif;
+            font-size: clamp(34px, 6vw, 64px);
+            text-transform: uppercase;
+            line-height: 0.95;
+            letter-spacing: 1px;
+            position: relative;
+        }
+        
+        .hero h1 em {
+            font-style: normal;
+            color: var(--coral);
+        }
+        
+        .hero p {
+            margin-top: 14px;
+            max-width: 480px;
+            color: rgba(247, 243, 233, 0.75);
+            font-size: 15px;
+            position: relative;
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 28px;
+            margin-top: 26px;
+            position: relative;
+            font-family: 'Space Mono', monospace;
+        }
+        
+        .hero-stats div b {
+            display: block;
+            font-size: 24px;
+            color: var(--amber);
+        }
+        
+        .hero-stats div span {
+            font-size: 11px;
+            color: rgba(247, 243, 233, 0.6);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        /* SEARCH / FILTER */
+        
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 28px;
+            align-items: center;
+        }
+        
+        .search-box {
+            flex: 1;
+            min-width: 200px;
+            display: flex;
+            align-items: center;
+            background: #fff;
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            padding: 10px 14px;
+        }
+        
+        .search-box input {
+            border: none;
+            outline: none;
+            flex: 1;
+            font-size: 14px;
+            font-family: 'Inter';
+            background: transparent;
+        }
+        
+        .chip {
+            border: 2px solid var(--ink);
+            background: #fff;
+            padding: 9px 16px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .15s;
+        }
+        
+        .chip.active {
+            background: var(--ink);
+            color: var(--paper);
+        }
+        /* EVENT GRID - ticket stub cards */
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 22px;
+        }
+        
+        .ticket {
+            background: #fff;
+            border-radius: 14px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 2px 0 var(--line);
+            border: 2px solid var(--ink);
+            display: flex;
+            flex-direction: column;
+            transition: transform .15s;
+        }
+        
+        .ticket:hover {
+            transform: translateY(-4px);
+        }
+        
+        .ticket-img {
+            height: 140px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .ticket-cat {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--amber);
+            color: var(--ink);
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            padding: 4px 9px;
+            border-radius: 999px;
+        }
+        
+        .ticket-body {
+            padding: 16px 18px 8px;
+        }
+        
+        .ticket-body h3 {
+            font-family: 'Anton', sans-serif;
+            font-size: 19px;
+            text-transform: uppercase;
+            letter-spacing: .3px;
+        }
+        
+        .ticket-body p {
+            font-size: 12.5px;
+            color: var(--violet);
+            margin-top: 4px;
+            font-family: 'Space Mono', monospace;
+        }
+        
+        .tear {
+            position: relative;
+            border-top: 2px dashed var(--line);
+            margin: 10px 0 0;
+        }
+        
+        .tear::before,
+        .tear::after {
+            content: "";
+            position: absolute;
+            top: -9px;
+            width: 18px;
+            height: 18px;
+            background: var(--paper);
+            border-radius: 50%;
+            border: 2px solid var(--ink);
+        }
+        
+        .tear::before {
+            left: -20px;
+        }
+        
+        .tear::after {
+            right: -20px;
+        }
+        
+        .ticket-foot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 18px 16px;
+        }
+        
+        .price {
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            font-size: 16px;
+        }
+        
+        .seats-left {
+            font-size: 11px;
+            color: var(--coral);
+            font-weight: 600;
+        }
+        /* MODAL */
+        
+        .overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(27, 24, 48, 0.6);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .overlay.show {
+            display: flex;
+        }
+        
+        .modal {
+            background: var(--paper);
+            border-radius: 16px;
+            max-width: 520px;
+            width: 100%;
+            max-height: 88vh;
+            overflow-y: auto;
+            border: 2px solid var(--ink);
+        }
+        
+        .modal-img {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .modal-body {
+            padding: 24px;
+        }
+        
+        .modal-body h2 {
+            font-family: 'Anton', sans-serif;
+            font-size: 28px;
+            text-transform: uppercase;
+        }
+        
+        .modal-meta {
+            display: flex;
+            gap: 16px;
+            margin: 10px 0 16px;
+            font-family: 'Space Mono', monospace;
+            font-size: 12.5px;
+            color: var(--violet);
+            flex-wrap: wrap;
+        }
+        
+        .modal-body p.desc {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #3a3654;
+        }
+        
+        .close-btn {
+            float: right;
+            background: none;
+            border: none;
+            font-size: 22px;
+            cursor: pointer;
+            color: var(--ink);
+        }
+        
+        form.booking {
+            margin-top: 20px;
+            display: grid;
+            gap: 12px;
+        }
+        
+        form.booking label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            color: var(--violet);
+        }
+        
+        form.booking input,
+        form.booking select {
+            width: 100%;
+            padding: 11px 12px;
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            font-family: 'Inter';
+            font-size: 14px;
+            margin-top: 4px;
+        }
+        
+        .err {
+            color: var(--coral);
+            font-size: 11.5px;
+            margin-top: 3px;
+            display: none;
+        }
+        
+        .row2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        
+        .total-line {
+            display: flex;
+            justify-content: space-between;
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            padding-top: 10px;
+            border-top: 2px dashed var(--line);
+            margin-top: 6px;
+        }
+        
+        .btn-primary {
+            background: var(--coral);
+            color: var(--ink);
+            border: 2px solid var(--ink);
+            font-weight: 700;
+            padding: 13px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-top: 8px;
+        }
+        
+        .btn-primary:hover {
+            background: var(--amber);
+        }
+        /* DASHBOARD */
+        
+        .dash-card {
+            background: #fff;
+            border: 2px solid var(--ink);
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .dash-card h4 {
+            font-family: 'Anton', sans-serif;
+            font-size: 17px;
+            text-transform: uppercase;
+        }
+        
+        .dash-card p {
+            font-size: 12px;
+            color: var(--violet);
+            font-family: 'Space Mono', monospace;
+            margin-top: 3px;
+        }
+        
+        .status {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: var(--amber);
+            text-transform: uppercase;
+        }
+        
+        .empty {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--violet);
+        }
+        
+        .empty h3 {
+            font-family: 'Anton', sans-serif;
+            font-size: 22px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            color: var(--ink);
+        }
+        
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--ink);
+            color: var(--paper);
+            padding: 14px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: .3s;
+            z-index: 200;
+            border: 2px solid var(--coral);
+        }
+        
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+        
+        .section-title {
+            font-family: 'Anton', sans-serif;
+            font-size: 26px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+        /* AUTH SCREEN */
+        
+        #authScreen {
+            position: fixed;
+            inset: 0;
+            z-index: 300;
+            background: var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        #authScreen::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(115deg, rgba(255, 84, 112, 0.08) 0 2px, transparent 2px 40px);
+        }
+        
+        .auth-card {
+            position: relative;
+            background: var(--paper);
+            border: 2px solid var(--coral);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 400px;
+            padding: 30px 28px;
+            box-shadow: 0 10px 0 rgba(0, 0, 0, 0.25);
+        }
+        
+        .auth-logo {
+            font-family: 'Anton', sans-serif;
+            font-size: 24px;
+            text-transform: uppercase;
+            text-align: center;
+            margin-bottom: 4px;
+        }
+        
+        .auth-logo span {
+            color: var(--coral);
+        }
+        
+        .auth-sub {
+            text-align: center;
+            font-size: 12.5px;
+            color: var(--violet);
+            margin-bottom: 20px;
+        }
+        
+        .auth-tabs {
+            display: flex;
+            background: #fff;
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        
+        .auth-tabs button {
+            flex: 1;
+            border: none;
+            background: none;
+            padding: 11px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+            color: var(--ink);
+            font-family: 'Inter';
+        }
+        
+        .auth-tabs button.active {
+            background: var(--ink);
+            color: var(--paper);
+        }
+        
+        .auth-form {
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .auth-form.active {
+            display: flex;
+        }
+        
+        .auth-form label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            color: var(--violet);
+        }
+        
+        .auth-form input {
+            width: 100%;
+            padding: 11px 12px;
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            font-family: 'Inter';
+            font-size: 14px;
+            margin-top: 4px;
+        }
+        
+        .auth-msg {
+            font-size: 12px;
+            color: var(--coral);
+            font-weight: 600;
+            min-height: 14px;
+            margin-top: -4px;
+        }
+        
+        .auth-msg.ok {
+            color: #1f8a4c;
+        }
+        
+        #appWrap {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="authScreen">
+        <div class="auth-card">
+            <div class="auth-logo">Wel<span>come</span></div>
+            <div class="auth-sub">Sign in to book tickets and manage your bookings.</div>
+            <div class="auth-tabs">
+                <button id="tabLogin" class="active">Log In</button>
+                <button id="tabSignup">Create Account</button>
+            </div>
+
+            <form class="auth-form active" id="loginForm">
+                <div>
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" placeholder="you@email.com">
+                </div>
+                <div>
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••">
+                </div>
+                <div class="auth-msg" id="loginMsg"></div>
+                <button type="submit" class="btn-primary">Log In</button>
+            </form>
+
+            <form class="auth-form" id="signupForm">
+                <div>
+                    <label>Full name</label>
+                    <input type="text" id="suName" placeholder="Jordan Rivera">
+                </div>
+                <div>
+                    <label>Email</label>
+                    <input type="email" id="suEmail" placeholder="you@email.com">
+                </div>
+                <div>
+                    <label>Password</label>
+                    <input type="password" id="suPassword" placeholder="At least 6 characters">
+                </div>
+                <div>
+                    <label>Confirm password</label>
+                    <input type="password" id="suPassword2" placeholder="Re-enter password">
+                </div>
+                <div class="auth-msg" id="signupMsg"></div>
+                <button type="submit" class="btn-primary">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="appWrap">
+        <header>
+            <div class="logo">Wel<span>come</span></div>
+            <nav>
+                <button class="active" data-view="browse">Browse</button>
+                <button data-view="dashboard">My Bookings</button>
+                <button id="logoutBtn" style="margin-left:6px;">Log Out</button>
+            </nav>
+        </header>
+
+        <main>
+            <section id="view-browse">
+                <div class="hero">
+                    <h1>Live nights,<br><em>booked right.</em></h1>
+                    <p>Discover concerts, festivals, and shows near you — reserve your seat in under a minute.</p>
+                    <div class="hero-stats">
+                        <div><b id="statEvents">0</b><span>Events live</span></div>
+                        <div><b>24hr</b><span>Instant confirm</span></div>
+                        <div><b>0%</b><span>Booking fees</span></div>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <div class="search-box">
+                        <span>🔍</span>
+                        <input id="searchInput" placeholder="Search events, artists, venues...">
+                    </div>
+                </div>
+                <div class="controls" id="chipRow"></div>
+
+                <div class="grid" id="eventGrid"></div>
+                <div id="noResults" class="empty" style="display:none;">
+                    <h3>No events found</h3>
+                    <p>Try a different search term or category.</p>
+                </div>
+            </section>
+
+            <section id="view-dashboard" style="display:none;">
+                <h2 class="section-title">My Bookings</h2>
+                <div id="bookingList"></div>
+                <div id="emptyBookings" class="empty" style="display:none;">
+                    <h3>No bookings yet</h3>
+                    <p>Browse events and reserve your first ticket.</p>
+                </div>
+            </section>
+        </main>
+
+        <div class="overlay" id="overlay">
+            <div class="modal">
+                <button class="close-btn" id="closeModal">✕</button>
+                <div class="modal-img" id="modalImg"></div>
+                <div class="modal-body">
+                    <h2 id="modalTitle"></h2>
+                    <div class="modal-meta" id="modalMeta"></div>
+                    <p class="desc" id="modalDesc"></p>
+
+                    <form class="booking" id="bookingForm">
+                        <div>
+                            <label>Full name</label>
+                            <input type="text" id="fName" placeholder="Jordan Rivera">
+                            <div class="err" id="err-fName">Please enter your full name.</div>
+                        </div>
+                        <div class="row2">
+                            <div>
+                                <label>Email</label>
+                                <input type="email" id="fEmail" placeholder="you@email.com">
+                                <div class="err" id="err-fEmail">Enter a valid email address.</div>
+                            </div>
+                            <div>
+                                <label>Phone</label>
+                                <input type="tel" id="fPhone" placeholder="98765 43210">
+                                <div class="err" id="err-fPhone">Enter a valid 10-digit phone number.</div>
+                            </div>
+                        </div>
+                        <div class="row2">
+                            <div>
+                                <label>Ticket type</label>
+                                <select id="fType">
+              <option value="general">General</option>
+              <option value="vip">VIP</option>
+            </select>
+                            </div>
+                            <div>
+                                <label>Quantity</label>
+                                <input type="number" id="fQty" value="1" min="1" max="8">
+                                <div class="err" id="err-fQty">Enter between 1 and 8 tickets.</div>
+                            </div>
+                        </div>
+                        <div class="total-line"><span>Total</span><span id="fTotal">₹0</span></div>
+                        <button type="submit" class="btn-primary">Confirm Booking</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="toast" id="toast"></div>
+    </div>
+
+    <script>
+        // ---- AUTH ----
+        const users = [{
+            name: "Demo User",
+            email: "demo@nightfall.com",
+            password: "demo123"
+        }];
+        let currentUser = null;
+
+        document.getElementById('tabLogin').onclick = () => switchAuthTab('login');
+        document.getElementById('tabSignup').onclick = () => switchAuthTab('signup');
+
+        function switchAuthTab(which) {
+            document.getElementById('tabLogin').classList.toggle('active', which === 'login');
+            document.getElementById('tabSignup').classList.toggle('active', which === 'signup');
+            document.getElementById('loginForm').classList.toggle('active', which === 'login');
+            document.getElementById('signupForm').classList.toggle('active', which === 'signup');
+            document.getElementById('loginMsg').textContent = '';
+            document.getElementById('signupMsg').textContent = '';
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+            const password = document.getElementById('loginPassword').value;
+            const msg = document.getElementById('loginMsg');
+            const user = users.find(u => u.email === email && u.password === password);
+            if (!user) {
+                msg.textContent = 'Incorrect email or password.';
+                msg.classList.remove('ok');
+                return;
+            }
+            msg.textContent = '';
+            logIn(user);
+        });
+
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('suName').value.trim();
+            const email = document.getElementById('suEmail').value.trim().toLowerCase();
+            const password = document.getElementById('suPassword').value;
+            const password2 = document.getElementById('suPassword2').value;
+            const msg = document.getElementById('signupMsg');
+
+            if (name.length < 2) {
+                msg.textContent = 'Please enter your full name.';
+                msg.classList.remove('ok');
+                return;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                msg.textContent = 'Enter a valid email address.';
+                msg.classList.remove('ok');
+                return;
+            }
+            if (users.some(u => u.email === email)) {
+                msg.textContent = 'An account with this email already exists.';
+                msg.classList.remove('ok');
+                return;
+            }
+            if (password.length < 6) {
+                msg.textContent = 'Password must be at least 6 characters.';
+                msg.classList.remove('ok');
+                return;
+            }
+            if (password !== password2) {
+                msg.textContent = 'Passwords do not match.';
+                msg.classList.remove('ok');
+                return;
+            }
+
+            const newUser = {
+                name,
+                email,
+                password
+            };
+            users.push(newUser);
+            msg.textContent = 'Account created! Logging you in...';
+            msg.classList.add('ok');
+            setTimeout(() => logIn(newUser), 500);
+        });
+
+        function logIn(user) {
+            currentUser = user;
+            document.getElementById('authScreen').style.display = 'none';
+            document.getElementById('appWrap').style.display = 'block';
+            document.getElementById('loginForm').reset();
+            document.getElementById('signupForm').reset();
+            showToast(`Welcome, ${user.name.split(' ')[0]}!`);
+        }
+
+        document.getElementById('logoutBtn').onclick = () => {
+            currentUser = null;
+            bookings = [];
+            document.getElementById('appWrap').style.display = 'none';
+            document.getElementById('authScreen').style.display = 'flex';
+            switchAuthTab('login');
+        };
+
+        // ---- APP ----
+        const EVENTS = [{
+            id: 1,
+            title: "Crimson Skyline Fest",
+            cat: "Festival",
+            venue: "Marine Drive Grounds",
+            date: "Jul 18, 2026",
+            time: "5:00 PM",
+            price: 1499,
+            vipPrice: 2999,
+            seats: 42,
+            img: "https://picsum.photos/seed/nightfall1/500/300",
+            desc: "A sunset-to-midnight festival with three stages spanning indie rock, electronica, and live fusion acts."
+        }, {
+            id: 2,
+            title: "Midnight Jazz Room",
+            cat: "Concert",
+            venue: "The Blue Note Hall",
+            date: "Jul 21, 2026",
+            time: "9:00 PM",
+            price: 899,
+            vipPrice: 1799,
+            seats: 18,
+            img: "https://picsum.photos/seed/nightfall2/500/300",
+            desc: "An intimate jazz evening featuring a rotating quartet, low lighting, and table seating."
+        }, {
+            id: 3,
+            title: "Neon Circuit Rave",
+            cat: "Club Night",
+            venue: "Warehouse 9",
+            date: "Jul 25, 2026",
+            time: "11:00 PM",
+            price: 1299,
+            vipPrice: 2499,
+            seats: 60,
+            img: "https://picsum.photos/seed/nightfall3/500/300",
+            desc: "Techno till sunrise with visual installations and a guest headliner set."
+        }, {
+            id: 4,
+            title: "Acoustic Sundowns",
+            cat: "Concert",
+            venue: "Riverside Amphitheatre",
+            date: "Jul 28, 2026",
+            time: "6:30 PM",
+            price: 699,
+            vipPrice: 1399,
+            seats: 75,
+            img: "https://picsum.photos/seed/nightfall4/500/300",
+            desc: "Unplugged sets from three singer-songwriters against a riverside backdrop."
+        }, {
+            id: 5,
+            title: "StandUp Uncensored",
+            cat: "Comedy",
+            venue: "The Attic Club",
+            date: "Aug 2, 2026",
+            time: "8:00 PM",
+            price: 499,
+            vipPrice: 999,
+            seats: 30,
+            img: "https://picsum.photos/seed/nightfall5/500/300",
+            desc: "Four comedians, one no-holds-barred night. 18+ recommended."
+        }, {
+            id: 6,
+            title: "Bollywood Beats Live",
+            cat: "Festival",
+            venue: "City Central Arena",
+            date: "Aug 9, 2026",
+            time: "7:00 PM",
+            price: 1999,
+            vipPrice: 3999,
+            seats: 12,
+            img: "https://picsum.photos/seed/nightfall6/500/300",
+            desc: "A full-band tribute night to classic and current Bollywood hits."
+        }, ];
+
+        let activeCategory = "All";
+        let searchTerm = "";
+        let currentEvent = null;
+        let bookings = [];
+
+        const categories = ["All", ...new Set(EVENTS.map(e => e.cat))];
+        const chipRow = document.getElementById('chipRow');
+        categories.forEach(cat => {
+            const b = document.createElement('button');
+            b.className = 'chip' + (cat === 'All' ? ' active' : '');
+            b.textContent = cat;
+            b.onclick = () => {
+                activeCategory = cat;
+                document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+                b.classList.add('active');
+                render();
+            };
+            chipRow.appendChild(b);
+        });
+
+        document.getElementById('searchInput').addEventListener('input', e => {
+            searchTerm = e.target.value.toLowerCase();
+            render();
+        });
+
+        function render() {
+            const grid = document.getElementById('eventGrid');
+            grid.innerHTML = '';
+            const filtered = EVENTS.filter(e =>
+                (activeCategory === 'All' || e.cat === activeCategory) &&
+                (e.title.toLowerCase().includes(searchTerm) || e.venue.toLowerCase().includes(searchTerm) || e.cat.toLowerCase().includes(searchTerm))
+            );
+            document.getElementById('statEvents').textContent = EVENTS.length;
+            document.getElementById('noResults').style.display = filtered.length ? 'none' : 'block';
+
+            filtered.forEach(e => {
+                const card = document.createElement('div');
+                card.className = 'ticket';
+                card.onclick = () => openModal(e);
+                card.innerHTML = `
+      <div class="ticket-img" style="background-image:url('${e.img}')"><span class="ticket-cat">${e.cat}</span></div>
+      <div class="ticket-body">
+        <h3>${e.title}</h3>
+        <p>${e.venue} · ${e.date}</p>
+      </div>
+      <div class="tear"></div>
+      <div class="ticket-foot">
+        <span class="price">₹${e.price}</span>
+        <span class="seats-left">${e.seats} seats left</span>
+      </div>`;
+                grid.appendChild(card);
+            });
+        }
+
+        function openModal(e) {
+            currentEvent = e;
+            document.getElementById('modalImg').style.backgroundImage = `url('${e.img}')`;
+            document.getElementById('modalTitle').textContent = e.title;
+            document.getElementById('modalMeta').innerHTML = `<span>📍 ${e.venue}</span><span>📅 ${e.date}</span><span>🕒 ${e.time}</span>`;
+            document.getElementById('modalDesc').textContent = e.desc;
+            document.getElementById('bookingForm').reset();
+            document.querySelectorAll('.err').forEach(x => x.style.display = 'none');
+            updateTotal();
+            document.getElementById('overlay').classList.add('show');
+        }
+        document.getElementById('closeModal').onclick = () => document.getElementById('overlay').classList.remove('show');
+        document.getElementById('overlay').onclick = (e) => {
+            if (e.target.id === 'overlay') e.currentTarget.classList.remove('show');
+        };
+
+        document.getElementById('fType').addEventListener('change', updateTotal);
+        document.getElementById('fQty').addEventListener('input', updateTotal);
+
+        function updateTotal() {
+            if (!currentEvent) return;
+            const type = document.getElementById('fType').value;
+            let qty = parseInt(document.getElementById('fQty').value) || 0;
+            const unit = type === 'vip' ? currentEvent.vipPrice : currentEvent.price;
+            document.getElementById('fTotal').textContent = '₹' + (unit * qty);
+        }
+
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            let valid = true;
+            const name = document.getElementById('fName').value.trim();
+            const email = document.getElementById('fEmail').value.trim();
+            const phone = document.getElementById('fPhone').value.trim();
+            const qty = parseInt(document.getElementById('fQty').value);
+
+            function toggleErr(id, ok) {
+                document.getElementById('err-' + id).style.display = ok ? 'none' : 'block';
+                if (!ok) valid = false;
+            }
+            toggleErr('fName', name.length >= 2);
+            toggleErr('fEmail', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
+            toggleErr('fPhone', /^[0-9\s]{10,13}$/.test(phone));
+            toggleErr('fQty', qty >= 1 && qty <= 8);
+
+            if (!valid) return;
+
+            const type = document.getElementById('fType').value;
+            const unit = type === 'vip' ? currentEvent.vipPrice : currentEvent.price;
+            bookings.push({
+                id: Date.now(),
+                event: currentEvent.title,
+                venue: currentEvent.venue,
+                date: currentEvent.date,
+                name,
+                email,
+                phone,
+                type,
+                qty,
+                total: unit * qty,
+                status: 'Confirmed'
+            });
+            document.getElementById('overlay').classList.remove('show');
+            showToast(`Booked! ${qty} × ${currentEvent.title}`);
+            renderBookings();
+        });
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2600);
+        }
+
+        function renderBookings() {
+            const list = document.getElementById('bookingList');
+            list.innerHTML = '';
+            document.getElementById('emptyBookings').style.display = bookings.length ? 'none' : 'block';
+            bookings.slice().reverse().forEach(b => {
+                const el = document.createElement('div');
+                el.className = 'dash-card';
+                el.innerHTML = `
+      <div>
+        <h4>${b.event}</h4>
+        <p>${b.venue} · ${b.date} · ${b.qty} × ${b.type.toUpperCase()} · ₹${b.total}</p>
+      </div>
+      <span class="status">${b.status}</span>`;
+                list.appendChild(el);
+            });
+        }
+
+        document.querySelectorAll('nav button').forEach(btn => {
+            btn.onclick = () => {
+                document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const view = btn.dataset.view;
+                document.getElementById('view-browse').style.display = view === 'browse' ? 'block' : 'none';
+                document.getElementById('view-dashboard').style.display = view === 'dashboard' ? 'block' : 'none';
+                if (view === 'dashboard') renderBookings();
+            };
+        });
+
+        render();
+    </script>
+</body>
+
+</html>
